@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder — Craft Your Story</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+  <header class="app-header sticky-top">
+    <div class="container-fluid px-4">
+      <div class="d-flex align-items-center justify-content-between py-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="logo-mark">R</div>
+          <div>
+            <h1 class="header-title mb-0">Resume Builder</h1>
+            <p class="header-sub mb-0">Craft your professional story</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <!-- Template Toggle -->
+          <div class="template-switch d-none d-md-flex align-items-center gap-2">
+            <span class="switch-label">Classic</span>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input template-toggle" type="checkbox" id="templateToggle" role="switch" />
+            </div>
+            <span class="switch-label">Modern</span>
+          </div>
+          <!-- Theme Toggle -->
+          <button class="btn-icon" id="themeToggle" title="Toggle theme">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT ───────────────────────────────────────── -->
+  <main class="container-fluid px-3 px-md-4 py-4">
+    <div class="row g-4">
+
+      <!-- ═══════════════════════════════════════════════════════
+           LEFT: FORM PANEL
+      ═══════════════════════════════════════════════════════ -->
+      <div class="col-12 col-xl-5">
+        <div class="form-panel">
+
+          <!-- Action Buttons -->
+          <div class="action-bar d-flex flex-wrap gap-2 mb-4">
+            <button class="btn btn-primary-custom flex-grow-1" id="btnGenerate">
+              <i class="bi bi-magic me-2"></i>Generate Resume
+            </button>
+            <button class="btn btn-outline-custom" id="btnSave">
+              <i class="bi bi-floppy me-1"></i>Save
+            </button>
+            <button class="btn btn-outline-custom" id="btnClear">
+              <i class="bi bi-trash3 me-1"></i>Clear
+            </button>
+          </div>
+
+          <!-- ── 1. PERSONAL INFO ─────────────────────────── -->
+          <div class="form-section" id="sectionPersonal">
+            <div class="section-header">
+              <span class="section-icon"><i class="bi bi-person-bounding-box"></i></span>
+              <h2 class="section-title">Personal Info</h2>
+            </div>
+
+            <!-- Photo Upload -->
+            <div class="photo-upload-area mb-3" id="photoUploadArea">
+              <div class="photo-placeholder" id="photoPlaceholder">
+                <i class="bi bi-camera"></i>
+                <span>Upload Photo</span>
+              </div>
+              <img id="photoPreview" class="photo-img d-none" alt="Profile" />
+              <input type="file" id="photoInput" accept="image/*" class="d-none" />
+              <button class="photo-remove d-none" id="photoRemove"><i class="bi bi-x"></i></button>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Full Name <span class="required">*</span></label>
+                <input type="text" class="form-control custom-input" id="fullName" placeholder="Jane Doe" required />
+                <div class="invalid-feedback">Full name is required.</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Role / Title</label>
+                <input type="text" class="form-control custom-input" id="roleTitle" placeholder="Senior Designer" />
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Phone <span class="required">*</span></label>
+                <input type="tel" class="form-control custom-input" id="phone" placeholder="+1 234 567 8900" required />
+                <div class="invalid-feedback">Valid phone required (min 10 digits).</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Email <span class="required">*</span></label>
+                <input type="email" class="form-control custom-input" id="email" placeholder="jane@example.com" required />
+                <div class="invalid-feedback">Valid email is required.</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control custom-input" id="location" placeholder="New York, NY" />
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">LinkedIn URL</label>
+                <input type="url" class="form-control custom-input" id="linkedin" placeholder="linkedin.com/in/jane" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">GitHub / Portfolio URL</label>
+                <input type="url" class="form-control custom-input" id="portfolio" placeholder="github.com/jane" />
+              </div>
+              <div class="col-12">
+                <label class="form-label d-flex justify-content-between">
+                  Profile Summary <span class="required">*</span>
+                  <span class="char-counter" id="summaryCounter">0 / 500</span>
+                </label>
+                <textarea class="form-control custom-input" id="summary" rows="4" maxlength="500"
+                  placeholder="A brief, compelling statement about your professional background…" required></textarea>
+                <div class="invalid-feedback">Summary is required.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 2. SKILLS ────────────────────────────────── -->
+          <div class="form-section" id="sectionSkills">
+            <div class="section-header">
+              <span class="section-icon"><i class="bi bi-lightning-charge"></i></span>
+              <h2 class="section-title">Skills</h2>
+            </div>
+            <div class="d-flex gap-2 mb-3">
+              <input type="text" class="form-control custom-input" id="skillInput" placeholder="e.g. React, Python…" />
+              <button class="btn btn-add" id="btnAddSkill"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <div class="skills-container" id="skillsContainer"></div>
+          </div>
+
+          <!-- ── 3. EXPERIENCE ────────────────────────────── -->
+          <div class="form-section" id="sectionExperience">
+            <div class="section-header d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <span class="section-icon"><i class="bi bi-briefcase"></i></span>
+                <h2 class="section-title mb-0">Experience</h2>
+              </div>
+              <button class="btn btn-add-section" id="btnAddExp">
+                <i class="bi bi-plus-circle me-1"></i>Add
+              </button>
+            </div>
+            <div id="experienceContainer"></div>
+          </div>
+
+          <!-- ── 4. EDUCATION ─────────────────────────────── -->
+          <div class="form-section" id="sectionEducation">
+            <div class="section-header d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <span class="section-icon"><i class="bi bi-mortarboard"></i></span>
+                <h2 class="section-title mb-0">Education</h2>
+              </div>
+              <button class="btn btn-add-section" id="btnAddEdu">
+                <i class="bi bi-plus-circle me-1"></i>Add
+              </button>
+            </div>
+            <div id="educationContainer"></div>
+          </div>
+
+          <!-- ── 5. PROJECTS ──────────────────────────────── -->
+          <div class="form-section" id="sectionProjects">
+            <div class="section-header d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <span class="section-icon"><i class="bi bi-code-square"></i></span>
+                <h2 class="section-title mb-0">Projects</h2>
+              </div>
+              <button class="btn btn-add-section" id="btnAddProject">
+                <i class="bi bi-plus-circle me-1"></i>Add
+              </button>
+            </div>
+            <div id="projectsContainer"></div>
+          </div>
+
+          <!-- ── 6. EXTRAS ────────────────────────────────── -->
+          <div class="form-section" id="sectionExtras">
+            <div class="section-header">
+              <span class="section-icon"><i class="bi bi-stars"></i></span>
+              <h2 class="section-title">Extras</h2>
+            </div>
+
+            <!-- Certifications -->
+            <label class="form-label mt-1">Certifications</label>
+            <div class="d-flex gap-2 mb-2">
+              <input type="text" class="form-control custom-input" id="certInput" placeholder="AWS Solutions Architect…" />
+              <button class="btn btn-add" id="btnAddCert"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <div class="skills-container" id="certsContainer"></div>
+
+            <!-- Languages -->
+            <label class="form-label mt-3">Languages</label>
+            <div class="d-flex gap-2 mb-2">
+              <input type="text" class="form-control custom-input" id="langInput" placeholder="English (Native)…" />
+              <button class="btn btn-add" id="btnAddLang"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <div class="skills-container" id="langsContainer"></div>
+
+            <!-- Hobbies -->
+            <label class="form-label mt-3">Hobbies <small class="text-muted">(comma-separated)</small></label>
+            <input type="text" class="form-control custom-input" id="hobbies" placeholder="Photography, Hiking, Chess" />
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="action-bar d-flex flex-wrap gap-2 mt-4">
+            <button class="btn btn-primary-custom flex-grow-1" id="btnGenerateBottom">
+              <i class="bi bi-magic me-2"></i>Generate Resume
+            </button>
+            <button class="btn btn-outline-custom" id="btnDownload">
+              <i class="bi bi-download me-1"></i>Download PDF
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════
+           RIGHT: PREVIEW PANEL
+      ═══════════════════════════════════════════════════════ -->
+      <div class="col-12 col-xl-7">
+        <div class="preview-panel">
+          <div class="preview-toolbar d-flex align-items-center justify-content-between mb-3">
+            <span class="preview-label"><i class="bi bi-eye me-2"></i>Resume Preview</span>
+            <button class="btn btn-print" id="btnPrint">
+              <i class="bi bi-printer me-1"></i>Print
+            </button>
+          </div>
+
+          <!-- The actual resume document -->
+          <div class="resume-wrapper" id="resumeWrapper">
+            <div id="resumeOutput" class="resume-doc resume-classic">
+              <!-- Generated by JS -->
+              <div class="resume-empty-state">
+                <div class="empty-icon"><i class="bi bi-file-earmark-person"></i></div>
+                <h3>Your resume will appear here</h3>
+                <p>Fill in the form and click <strong>Generate Resume</strong></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Saved successfully!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
